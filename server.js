@@ -37,13 +37,8 @@ mongoose.connect(process.env.MONGO_URI)
     .catch(err => console.error('❌ Error al conectar a la base de datos:', err.message));
 
 // ==========================================
-// 4. INICIAR EL SERVIDOR / EXPORTAR PARA VERCEL
+// 4. INICIAR EL SERVIDOR
 // ==========================================
-if (process.env.NODE_ENV !== 'production') {
-    app.listen(PORT, () => {
-        console.log(`⭐ Servidor escuchando localmente en el puerto ${PORT}`);
-    });
-}
-
-// Vercel necesita que exportemos la app
-module.exports = app;
+app.listen(PORT, '0.0.0.0', () => {
+    console.log(`⭐ Servidor escuchando en el puerto ${PORT}`);
+});
